@@ -1,0 +1,55 @@
+from pptx import Presentation
+from pptx.util import Inches, Pt
+
+# Cria a apresentação
+prs = Presentation()
+
+# Títulos e textos explicativos dos 20 slides
+slides_info = [
+    ("Introdução à Cultura Pernambucana", "Pernambuco possui uma cultura rica e diversificada, influenciada por indígenas, africanos e portugueses."),
+    ("Frevo", "O Frevo é uma dança típica de Recife, com passos rápidos e uso de sombrinhas coloridas."),
+    ("Maracatu", "O Maracatu é uma manifestação afro-brasileira com ritmos fortes e danças tradicionais."),
+    ("Comidas Típicas", "A culinária pernambucana inclui bolo de rolo, carne de sol e tapioca."),
+    ("Carnaval de Recife", "O Carnaval de Recife é famoso pelo desfile de blocos, frevo e maracatu."),
+    ("Artesanato", "O artesanato local inclui rendas, cerâmicas e esculturas de madeira."),
+    ("Música Regional", "Além do frevo e maracatu, a música pernambucana inclui forró, coco e música popular brasileira."),
+    ("Festas Juninas", "As festas de São João são celebradas com quadrilhas, comidas típicas e fogueiras."),
+    ("Teatro e Literatura", "Pernambuco tem tradição em teatro, cordel e literatura popular."),
+    ("Religião e Crenças", "A religiosidade inclui catolicismo, cultos afro-brasileiros e folclore popular."),
+    ("Arquitetura Histórica", "Olinda e Recife possuem construções coloniais preservadas, patrimônio cultural."),
+    ("Cinema Pernambucano", "O cinema local destaca-se pelo Recife Cinema Festival e produções independentes."),
+    ("Moda e Trajes Típicos", "Trajes de frevo e maracatu são parte da identidade cultural."),
+    ("Música Instrumental", "Instrumentos típicos incluem zabumba, ganzá e agogô."),
+    ("Cultura Digital", "Recife e Olinda têm iniciativas culturais ligadas à tecnologia e arte digital."),
+    ("Festivais de Música", "Festivais como Abril Pro Rock mostram a diversidade musical."),
+    ("Esportes Tradicionais", "Futebol e capoeira têm presença marcante na cultura local."),
+    ("Folclore e Lendas", "Histórias como o saci e lendas locais fazem parte da tradição oral."),
+    ("Educação e Cultura", "Escolas e universidades promovem manifestações culturais regionais."),
+    ("Conclusão", "A cultura pernambucana é uma mistura de tradições, cores, sabores e ritmos que encantam visitantes e moradores.")
+]
+
+# Adiciona slides
+for i, (title, text) in enumerate(slides_info):
+    slide = prs.slides.add_slide(prs.slide_layouts[5])  # layout em branco
+    # Título
+    title_box = slide.shapes.add_textbox(Inches(0.5), Inches(0.3), Inches(9), Inches(1))
+    title_tf = title_box.text_frame
+    title_tf.text = title
+    title_tf.paragraphs[0].font.size = Pt(32)
+    
+    # Texto explicativo
+    text_box = slide.shapes.add_textbox(Inches(0.5), Inches(1.5), Inches(9), Inches(2))
+    text_tf = text_box.text_frame
+    text_tf.text = text
+    text_tf.paragraphs[0].font.size = Pt(20)
+    
+    # Inserir imagem
+    image_path = f"slide{i+1}.png"
+    try:
+        slide.shapes.add_picture(image_path, Inches(1), Inches(3.5), width=Inches(8))
+    except FileNotFoundError:
+        print(f"Atenção: imagem {image_path} não encontrada. Slide gerado sem imagem.")
+
+# Salvar apresentação
+prs.save("Cultura_Pernambucana.pptx")
+print("PowerPoint gerado com sucesso!")
